@@ -67,6 +67,10 @@ function createConfetti(x, y) {
   }
 }
 
+/** 
+ * Slightly hacky solution, but it works.
+ * FYI, no point to spam this — it's free and won't affect me heh
+ */
 function notifyLong() {
   fetch("https://hooks.zapier.com/hooks/catch/25340941/u8d3o9l/", {
     method: "POST",
