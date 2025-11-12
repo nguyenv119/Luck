@@ -67,15 +67,22 @@ function createConfetti(x, y) {
   }
 }
 
-buttonEl.addEventListener('click', function(e) {
-    const rect = buttonEl.getBoundingClientRect();
-    const x = rect.left + rect.width / 2;
-    const y = rect.top + rect.height / 2;
-    
-    showMessage();
-    createConfetti(x, y);
-    
-    messagePosition = messagePosition === 'above' ? 'below' : 'above';
+function notifyLong() {
+  fetch("https://hooks.zapier.com/hooks/catch/25340941/u8d3o9l/", {
+    method: "POST",
+    mode: "no-cors",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      page_name: "Luck",
+    }),
+  })
+    .then(() => {
+      console.log(`Sent message to Long`);
+    })
+    .catch((error) => console.error(`Error sending message to Long: ${error}`));
+}
 
 buttonEl.addEventListener("click", function (e) {
   const rect = buttonEl.getBoundingClientRect();
@@ -92,8 +99,5 @@ window.addEventListener("load", () => {
   setTimeout(() => {
     document.body.style.opacity = "1";
   }, 100);
-window.addEventListener('load', () => {
-    setTimeout(() => {
-        document.body.style.opacity = '1';
-    }, 100);
+  notifyLong();
 });
